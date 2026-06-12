@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.guilin.healthc.mapper.CheckitemMapper">
+  <resultMap id="BaseResultMap" type="com.guilin.healthc.domain.Checkitem">
+    <id column="ciId" jdbcType="INTEGER" property="ciId" />
+    <result column="ciName" jdbcType="VARCHAR" property="ciName" />
+    <result column="ciContent" jdbcType="VARCHAR" property="ciContent" />
+    <result column="meaning" jdbcType="VARCHAR" property="meaning" />
+    <result column="remarks" jdbcType="VARCHAR" property="remarks" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ciId, ciName, ciContent, meaning, remarks
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from checkitem
+    where ciId = #{ciId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from checkitem
+    where ciId = #{ciId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.guilin.healthc.domain.Checkitem">
+    insert into checkitem (ciId, ciName, ciContent, 
+      meaning, remarks)
+    values (#{ciId,jdbcType=INTEGER}, #{ciName,jdbcType=VARCHAR}, #{ciContent,jdbcType=VARCHAR}, 
+      #{meaning,jdbcType=VARCHAR}, #{remarks,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.guilin.healthc.domain.Checkitem">
+    insert into checkitem
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="ciId != null">
+        ciId,
+      </if>
+      <if test="ciName != null">
+        ciName,
+      </if>
+      <if test="ciContent != null">
+        ciContent,
+      </if>
+      <if test="meaning != null">
+        meaning,
+      </if>
+      <if test="remarks != null">
+        remarks,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="ciId != null">
+        #{ciId,jdbcType=INTEGER},
+      </if>
+      <if test="ciName != null">
+        #{ciName,jdbcType=VARCHAR},
+      </if>
+      <if test="ciContent != null">
+        #{ciContent,jdbcType=VARCHAR},
+      </if>
+      <if test="meaning != null">
+        #{meaning,jdbcType=VARCHAR},
+      </if>
+      <if test="remarks != null">
+        #{remarks,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.guilin.healthc.domain.Checkitem">
+    update checkitem
+    <set>
+      <if test="ciName != null">
+        ciName = #{ciName,jdbcType=VARCHAR},
+      </if>
+      <if test="ciContent != null">
+        ciContent = #{ciContent,jdbcType=VARCHAR},
+      </if>
+      <if test="meaning != null">
+        meaning = #{meaning,jdbcType=VARCHAR},
+      </if>
+      <if test="remarks != null">
+        remarks = #{remarks,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ciId = #{ciId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.guilin.healthc.domain.Checkitem">
+    update checkitem
+    set ciName = #{ciName,jdbcType=VARCHAR},
+      ciContent = #{ciContent,jdbcType=VARCHAR},
+      meaning = #{meaning,jdbcType=VARCHAR},
+      remarks = #{remarks,jdbcType=VARCHAR}
+    where ciId = #{ciId,jdbcType=INTEGER}
+  </update>
+
+</mapper>
